@@ -1,0 +1,5 @@
+{
+  "name": "Submarine Control Center",
+  "description": "A high-tech dashboard for deep-sea exploration, featuring real-time sensor data, joystick controls, AI-powered image analysis, and a marine life guide.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

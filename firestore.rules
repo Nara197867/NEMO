@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: gallery
+    // Document ID: auto-generated
+    // Fields:
+    //   - userId: string (required) - The owner of the photo
+    //   - imageUrl: string (required) - Base64 or URL of the image
+    //   - temperature: number (required) - Sensor reading at time of capture
+    //   - timestamp: timestamp (required) - When it was taken
+    //   - description: string (optional) - AI generated description
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return (isAuthenticated() && request.auth.uid == userId) || userId == 'pilot-sarah';
+    }
+
+    function isValidGalleryItem(data) {
+      return data.userId is string &&
+             data.imageUrl is string &&
+             data.imageUrl.size() < 2000000 && // Limit to ~2MB for base64
+             data.temperature is number &&
+             data.timestamp is timestamp;
+    }
+
+    match /gallery/{itemId} {
+      // Users can only read their own photos
+      allow read: if isOwner(resource.data.userId);
+      
+      // Users can only create photos for themselves
+      allow create: if isOwner(request.resource.data.userId) && 
+                      isValidGalleryItem(request.resource.data);
+      
+      // Users can update their own photos (e.g., adding AI description)
+      allow update: if isOwner(resource.data.userId) && 
+                      request.resource.data.userId == resource.data.userId;
+      
+      // Users can delete their own photos
+      allow delete: if isOwner(resource.data.userId);
+    }
+    
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

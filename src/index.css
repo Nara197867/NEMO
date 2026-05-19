@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #002b4e;
+  --color-paper: #f8fafc;
+  --color-accent: #00a3e0;
+  --color-sub-emerald: #00d18e;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f8fafc] text-[#1AABE4] selection:bg-blue-200 overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(0, 43, 78, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(0, 43, 78, 0.03) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  .sub-card {
+    @apply bg-white border border-slate-200 rounded-[2.5rem] shadow-xl shadow-blue-900/5;
+  }
+  
+  .sub-button-outline {
+    @apply flex items-center gap-3 px-6 py-4 rounded-full border border-slate-200 bg-white hover:bg-slate-50 transition-all duration-300 text-[#1AABE4] font-bold shadow-sm;
+  }
+
+  .sub-button-primary {
+    @apply flex items-center justify-center gap-3 px-8 py-5 rounded-full bg-[#FF6B1A] hover:bg-[#e55e0d] text-white font-black uppercase tracking-widest transition-all shadow-lg shadow-orange-500/20 active:scale-95;
+  }
+
+  .telemetry-label {
+    @apply text-[10px] font-black uppercase tracking-[0.2em] text-slate-400;
+  }
+
+  .telemetry-value {
+    @apply text-6xl font-black tracking-tighter text-[#1AABE4];
+  }
+}
